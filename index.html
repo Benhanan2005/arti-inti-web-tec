@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace & Faith | Christian Matrimony Portal</title>
+    
+    <!-- Professional 2026 Font Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="fonts.googleapis.com" rel="stylesheet">
+
+    <style>
+        /* --- 2026 PROFESSIONAL COLOR PALETTE --- */
+        :root {
+            --navy-deep: #050a14;      /* Deepest Background */
+            --navy-surface: #0f172a;   /* Form Card Color */
+            --gold-primary: #d4af37;   /* Metallic Gold */
+            --gold-glow: #f1d279;      /* Highlight Gold */
+            --text-main: #f8fafc;      /* Pure white-blue for reading */
+            --text-dim: #94a3b8;       /* Muted gray-blue */
+            --glass: rgba(15, 23, 42, 0.8);
+        }
+
+        /* --- GLOBAL RESET & TYPOGRAPHY --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--navy-deep);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, .brand-logo {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        /* --- BACKGROUND VIDEO SECTION --- */
+        .hero-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.3) contrast(1.1);
+        }
+
+        .overlay-gradient {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent, var(--navy-deep));
+            z-index: -1;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(5, 10, 20, 0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+        }
+
+        .brand-logo span {
+            color: var(--text-main);
+            font-weight: 300;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 400;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--gold-primary); }
+
+        /* --- REGISTRATION FORM DESIGN --- */
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 4rem 1rem;
+        }
+
+        .registration-card {
+            background: var(--glass);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h1 {
+            font-size: 2.4rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        fieldset {
+            border: none;
+            margin-bottom: 2rem;
+        }
+
+        legend {
+            color: var(--gold-glow);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        input, select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--gold-primary);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Modern Chip Checkboxes */
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip-group label {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            color: var(--text-main);
+        }
+
+        .chip-group input { display: none; }
+
+        .chip-group label:has(input:checked) {
+            background: var(--gold-primary);
+            color: var(--navy-deep);
+            font-weight: 600;
+            border-color: var(--gold-primary);
+        }
+
+        /* --- BUTTONS --- */
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-glow));
+            color: var(--navy-deep);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 600px) {
+            .grid-row { grid-template-columns: 1fr; }
+            .registration-card { padding: 1.5rem; }
+            header { flex-direction: column; gap: 1rem; }
+            nav a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Background Media -->
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="assets.mixkit.co" type="video/mp4">
+    </video>
+    <div class="overlay-gradient"></div>
+
+    <header>
+        <div class="brand-logo">Grace & <span>Faith</span></div>
+        <nav>
+            <a href="#">About Us</a>
+            <a href="#">Success Stories</a>
+            <a href="#" style="border: 1px solid var(--gold-primary); padding: 5px 15px; border-radius: 5px;">Login</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="registration-card">
+            <div class="form-header">
+                <h1>Join in Covenant</h1>
+                <p>Begin your journey toward a Christ-centered marriage.</p>
+            </div>
+
+            <form action="#">
+                <fieldset>
+                    <legend>Religious Background</legend>
+                    <div class="grid-row">
+                        <div class="input-group">
+                            <label for="denom">Denomination</label>
+                            <select id="denom" required>
+                                <option value="">Select...</option>
+                                <option>Roman Catholic</option>
+                                <option>Orthodox</option>
+                                <option>CSI / Protestant</option>
+                                <option>Pentecostal</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="parish">Home Parish/Church</label>
+                            <input type="text" id="parish" placeholder="Church Name" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Spiritual Interests</legend>
+                    <div class="chip-group">
+                        <label><input type="checkbox"> Choir</label>
+                        <label><input type="checkbox"> Bible Study</label>
+                        <label><input type="checkbox"> Youth Ministry</label>
+                        <label><input type="checkbox"> Missions</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Personal Details</legend>
+                    <div class="input-group">
+                        <label for="email">Email Address (Private)</label>
+                        <input type="email" id="email" required placeholder="example@faith.com">
+                    </div>
+                    <div class="grid-row">
+                        <div class="input-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="doc">ID/Baptism Cert</label>
+                            <input type="file" id="doc">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-submit">Register Securely</button>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

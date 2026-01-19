@@ -1,0 +1,279 @@
+/* --- 2026 PROFESSIONAL COLOR SYSTEM --- */
+:root {
+    --navy-deep: #050a14;        /* Primary Background */
+    --navy-glass: rgba(15, 23, 42, 0.75); /* Form Transparency */
+    --gold-primary: #d4af37;     /* Metallic Gold for Brand */
+    --gold-glow: #f1d279;        /* Hover States */
+    --text-pure: #ffffff;        /* Headings */
+    --text-body: #cbd5e1;        /* Paragraphs */
+    --accent-red: #991b1b;       /* Error/Required indicators */
+    --border-glass: rgba(212, 175, 55, 0.25);
+    
+    /* Font Variables */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* --- BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--navy-deep);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- IMMERSIVE BACKGROUND MEDIA --- */
+.hero-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.35) saturate(1.1);
+}
+
+.overlay-vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent, var(--navy-deep));
+    z-index: -1;
+}
+
+/* --- HEADER & NAVIGATION --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 6%;
+    background: rgba(5, 10, 20, 0.6);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--text-pure);
+    font-weight: 300;
+}
+
+nav a {
+    color: var(--text-pure);
+    text-decoration: none;
+    margin-left: 2.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+    color: var(--gold-primary);
+}
+
+/* --- REGISTRATION CARD (GLASSMORPHISM) --- */
+.registration-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 4rem 1.5rem;
+}
+
+.glass-card {
+    background: var(--navy-glass);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--border-glass);
+    border-radius: 28px;
+    padding: 3.5rem;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.card-header h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--gold-primary);
+    margin-bottom: 0.8rem;
+}
+
+.card-header p {
+    color: var(--text-body);
+    font-weight: 300;
+}
+
+/* --- FORM ELEMENTS --- */
+fieldset {
+    border: none;
+    margin-bottom: 2.5rem;
+}
+
+legend {
+    color: var(--gold-glow);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+legend::after {
+    content: "";
+    height: 1px;
+    background: var(--border-glass);
+    flex-grow: 1;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.input-box {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.8rem;
+    color: var(--gold-glow);
+    margin-bottom: 0.6rem;
+}
+
+input, select {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px;
+    border-radius: 10px;
+    color: var(--text-pure);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+/* Custom File Upload Button */
+input[type="file"]::file-selector-button {
+    background: var(--gold-primary);
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* --- INTERACTIVE CHIPS (Ministry Interests) --- */
+.interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.tag:has(input:checked) {
+    background: var(--gold-primary);
+    color: var(--navy-deep);
+    border-color: var(--gold-primary);
+    font-weight: 600;
+}
+
+.tag input { display: none; }
+
+/* --- BUTTON SYSTEM --- */
+.btn-gold {
+    width: 100%;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-glow));
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(212, 175, 55, 0.35);
+    filter: brightness(1.05);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .glass-card {
+        padding: 2rem;
+    }
+
+    .card-header h1 {
+        font-size: 2rem;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    nav {
+        margin-top: 1rem;
+    }
+
+    nav a {
+        margin: 0 10px;
+        font-size: 0.75rem;
+    }
+}
